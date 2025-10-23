@@ -1,0 +1,41 @@
+Last Name,First Name,Email,Provider Email ID,Patient Name,Visit Date,Task,Visit Rate,Surcharge,Total
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_1,01/01/2025,Follow-up Visit,60,5,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_2,01/02/2025,Routine Visit,60,10,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_3,01/03/2025,Follow-up Visit,90,10,100
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_4,01/04/2025,OASIS-E1 Start of Care,90,10,100
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_5,01/05/2025,OASIS-E1 Start of Care,70,0,70
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_6,01/06/2025,Follow-up Visit,60,10,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_7,01/07/2025,Discharge Visit,80,5,85
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_8,01/08/2025,OASIS-E1 Start of Care,70,0,70
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_9,01/09/2025,OASIS-E1 Start of Care,60,0,60
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_10,01/10/2025,Follow-up Visit,90,0,90
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_11,01/11/2025,Follow-up Visit,80,0,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_12,01/12/2025,Discharge Visit,60,10,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_13,01/13/2025,Follow-up Visit,70,5,75
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_14,01/14/2025,Discharge Visit,80,0,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_15,01/15/2025,Routine Visit,70,5,75
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_16,01/16/2025,Follow-up Visit,90,10,100
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_17,01/17/2025,Routine Visit,90,5,95
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_18,01/18/2025,Follow-up Visit,70,10,80
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_19,01/19/2025,Discharge Visit,70,0,70
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_20,01/20/2025,Follow-up Visit,60,5,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_21,01/21/2025,Routine Visit,60,5,65
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_22,01/22/2025,Routine Visit,70,10,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_23,01/23/2025,Routine Visit,80,0,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_24,01/24/2025,Discharge Visit,60,5,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_25,01/25/2025,OASIS-E1 Start of Care,80,10,90
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_26,01/26/2025,OASIS-E1 Start of Care,80,0,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_27,01/27/2025,Routine Visit,90,10,100
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_28,01/28/2025,OASIS-E1 Start of Care,70,10,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_29,01/29/2025,Discharge Visit,90,10,100
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_30,01/30/2025,OASIS-E1 Start of Care,80,5,85
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_31,01/31/2025,Routine Visit,70,0,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_32,02/01/2025,Discharge Visit,60,5,65
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_33,02/02/2025,Routine Visit,90,10,100
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_34,02/03/2025,Follow-up Visit,70,0,70
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_35,02/04/2025,Routine Visit,90,10,100
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_36,02/05/2025,Discharge Visit,60,0,60
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_37,02/06/2025,Routine Visit,90,0,90
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_38,02/07/2025,Routine Visit,60,0,60
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_39,02/08/2025,Follow-up Visit,70,0,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_40,02/09/2025,Follow-up Visit,80,5,85

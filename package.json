@@ -1,0 +1,38 @@
+{
+  "name": "healthcare-payment-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@types/nodemailer": "^7.0.2",
+    "bcrypt": "^6.0.0",
+    "mongoose": "^8.19.2",
+    "next": "15.5.6",
+    "next-auth": "^4.24.11",
+    "nodemailer": "^6.9.11",
+    "papaparse": "^5.5.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "recharts": "^3.3.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/mongoose": "^5.11.96",
+    "@types/node": "^20.19.23",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.0",
+    "tailwindcss": "3.4.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  }
+}

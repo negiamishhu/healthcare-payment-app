@@ -1,0 +1,200 @@
+openapi: 3.0.3
+info:
+  title: Healthcare Payment Processing API
+  version: 1.0.0
+  description: API for CSV upload, payment summaries, and email workflows.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/auth/signup:
+    post:
+      summary: Create a user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6 }
+      responses:
+        '200':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400': { description: User exists }
+        '500': { description: Server error }
+
+  /api/upload:
+    post:
+      summary: Upload CSV file with visits
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Upload processed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  processed: { type: integer }
+                  successes: { type: integer }
+                  failed: { type: integer }
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        row: { type: integer }
+                        message: { type: string }
+        '400': { description: Bad request }
+        '500': { description: Server error }
+
+  /api/payments:
+    get:
+      summary: Generate or fetch payment summaries for period
+      parameters:
+        - in: query
+          name: start
+          schema: { type: string, format: date }
+          required: true
+        - in: query
+          name: end
+          schema: { type: string, format: date }
+          required: true
+      responses:
+        '200':
+          description: Payment summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  periodStart: { type: string, format: date-time }
+                  periodEnd: { type: string, format: date-time }
+                  summaries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PaymentSummary'
+        '400': { description: Missing dates }
+        '500': { description: Server error }
+
+  /api/emails/preview:
+    post:
+      summary: Build email preview for a provider in a period
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [providerId, periodStart, periodEnd]
+              properties:
+                providerId: { type: string }
+                periodStart: { type: string, format: date }
+                periodEnd: { type: string, format: date }
+      responses:
+        '200':
+          description: Email preview payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailPreview'
+        '404': { description: No data for provider/period }
+        '500': { description: Server error }
+
+  /api/emails/send:
+    post:
+      summary: Send emails to selected providers for a period
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [summaryIds, periodStart, periodEnd]
+              properties:
+                summaryIds:
+                  type: array
+                  items: { type: string }
+                periodStart: { type: string, format: date }
+                periodEnd: { type: string, format: date }
+      responses:
+        '200':
+          description: Send result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sentCount: { type: integer }
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        summaryId: { type: string }
+                        message: { type: string }
+        '500': { description: Server error }
+
+components:
+  schemas:
+    UserResponse:
+      type: object
+      properties:
+        message: { type: string }
+        user:
+          type: object
+          properties:
+            id: { type: string }
+            name: { type: string }
+            email: { type: string, format: email }
+    PaymentSummary:
+      type: object
+      properties:
+        id: { type: string }
+        providerId: { type: string }
+        providerEmail: { type: string }
+        totalVisits: { type: integer }
+        totalAmount: { type: number }
+        emailSent: { type: boolean }
+        emailSentAt: { type: string, format: date-time, nullable: true }
+        visitDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/VisitDetail'
+    VisitDetail:
+      type: object
+      properties:
+        patientName: { type: string }
+        visitDate: { type: string, format: date }
+        task: { type: string }
+        amount: { type: number }
+    EmailPreview:
+      type: object
+      properties:
+        subject: { type: string }
+        html: { type: string }
+        providerEmail: { type: string }
+        totalVisits: { type: integer }
+        totalAmount: { type: number }
+        visitDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/VisitDetail'
+

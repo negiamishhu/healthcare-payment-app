@@ -1,0 +1,5 @@
+Last Name,First Name,Email,Provider Email ID,Patient Name,Visit Date,Task,Visit Rate,Surcharge,Total
+DOE,JOHN,,john.doe@payments.com,MissingEmail Patient,01/20/2025,Routine Visit,60,0,60
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,BadDate Patient,2025-01-15,Follow-up,60,0,60
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,BadRate Patient,01/25/2025,Visit,sixty,0,sixty
+KIM,SAM,sam.kim@provider.com,sam.kim@payments.com,,01/27/2025,Visit,70,0,70

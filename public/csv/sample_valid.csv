@@ -1,0 +1,5 @@
+Last Name,First Name,Email,Provider Email ID,Patient Name,Visit Date,Task,Visit Rate,Surcharge,Total
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Smith Mary,01/15/2025,OASIS-E1 Start of Care,80,0,80
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Johnson Bob,01/16/2025,Routine Visit,60,10,70
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Williams Tom,01/15/2025,OASIS-E1 Start of Care,80,0,80
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Brown Lisa,01/17/2025,Follow-up Visit,60,0,60

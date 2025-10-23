@@ -1,0 +1,61 @@
+Last Name,First Name,Email,Provider Email ID,Patient Name,Visit Date,Task,Visit Rate,Surcharge,Total
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_1,01/01/2025,Routine Visit,80,5,85
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_2,01/01/2025,OASIS-E1 Start of Care,65,10,75
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_3,01/02/2025,OASIS-E1 Start of Care,65,10,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_4,01/02/2025,Follow-up Visit,60,5,65
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_5,01/03/2025,Follow-up Visit,70,10,80
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_6,01/03/2025,Follow-up Visit,55,0,55
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_7,01/04/2025,Follow-up Visit,60,0,60
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_8,01/04/2025,Follow-up Visit,70,10,80
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_9,01/05/2025,OASIS-E1 Start of Care,70,10,80
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_10,01/05/2025,OASIS-E1 Start of Care,55,10,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_11,01/06/2025,Discharge Visit,70,5,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_12,01/06/2025,Discharge Visit,80,0,80
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_13,01/07/2025,OASIS-E1 Start of Care,55,5,60
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_14,01/07/2025,Routine Visit,80,5,85
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_15,01/08/2025,Discharge Visit,65,0,65
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_16,01/08/2025,Discharge Visit,55,10,65
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_17,01/09/2025,Routine Visit,80,0,80
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_18,01/09/2025,Follow-up Visit,55,10,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_19,01/10/2025,Discharge Visit,80,5,85
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_20,01/10/2025,OASIS-E1 Start of Care,60,0,60
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_21,01/11/2025,OASIS-E1 Start of Care,70,5,75
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_22,01/11/2025,Routine Visit,70,10,80
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_23,01/12/2025,Follow-up Visit,65,10,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_24,01/12/2025,Follow-up Visit,60,0,60
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_25,01/13/2025,Discharge Visit,55,5,60
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_26,01/13/2025,Follow-up Visit,55,10,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_27,01/14/2025,OASIS-E1 Start of Care,55,10,65
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_28,01/14/2025,Discharge Visit,65,5,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_29,01/15/2025,Routine Visit,70,5,75
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_30,01/15/2025,Discharge Visit,55,5,60
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_31,01/16/2025,OASIS-E1 Start of Care,60,5,65
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_32,01/16/2025,Follow-up Visit,60,5,65
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_33,01/17/2025,Routine Visit,80,5,85
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_34,01/17/2025,Discharge Visit,65,5,70
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_35,01/18/2025,Follow-up Visit,65,5,70
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_36,01/18/2025,Routine Visit,60,0,60
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_37,01/19/2025,OASIS-E1 Start of Care,55,5,60
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_38,01/19/2025,Discharge Visit,65,0,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_39,01/20/2025,OASIS-E1 Start of Care,65,10,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_40,01/20/2025,OASIS-E1 Start of Care,65,0,65
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_41,01/21/2025,OASIS-E1 Start of Care,55,0,55
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_42,01/21/2025,Discharge Visit,65,10,75
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_43,01/22/2025,OASIS-E1 Start of Care,70,10,80
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_44,01/22/2025,Follow-up Visit,65,10,75
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_45,01/23/2025,OASIS-E1 Start of Care,65,0,65
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_46,01/23/2025,OASIS-E1 Start of Care,55,0,55
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_47,01/24/2025,Discharge Visit,80,0,80
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_48,01/24/2025,OASIS-E1 Start of Care,65,5,70
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_49,01/25/2025,Routine Visit,65,0,65
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_50,01/25/2025,Discharge Visit,60,0,60
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_51,01/26/2025,OASIS-E1 Start of Care,70,5,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_52,01/26/2025,Discharge Visit,80,10,90
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_53,01/27/2025,Follow-up Visit,55,0,55
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_54,01/27/2025,Discharge Visit,55,10,65
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_55,01/28/2025,Follow-up Visit,60,5,65
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_56,01/28/2025,OASIS-E1 Start of Care,80,5,85
+DOE,JOHN,john.doe@provider.com,john.doe@payments.com,Patient_Large_57,01/29/2025,Discharge Visit,70,5,75
+SMITH,JANE,jane.smith@provider.com,jane.smith@payments.com,Patient_Large_58,01/29/2025,OASIS-E1 Start of Care,70,0,70
+LEE,ALEX,alex.lee@provider.com,alex.lee@payments.com,Patient_Large_59,01/30/2025,Discharge Visit,70,5,75
+PATEL,PRIYA,priya.patel@provider.com,priya.patel@payments.com,Patient_Large_60,01/30/2025,Follow-up Visit,65,0,65

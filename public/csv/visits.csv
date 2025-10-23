@@ -1,0 +1,13 @@
+Last Name,First Name,Email,Provider Email ID,Patient Name,Visit Date,Task,Visit Rate,Surcharge,Total
+NEGI,AMISHU,negiamishu@gmail.com,negiamishu2@gmail.com,John Smith,01-02-2025,OASIS-E1 Start of Care,80,0,80
+NEGI,AMISHU,negiamishu@gmail.com,negiamishu2@gmail.com,Mary Johnson,01/25/2025,Routine Visit,60,10,70
+NEGI,AMISHU,negiamishu@gmail.com,negiamishu2@gmail.com,Bob Anderson,01/16/2025,Follow-up Visit,60,0,60
+NEGI,AMISHU,negiamishu@gmail.com,negiamishu2@gmail.com,Lisa Brown,01/25/2025,Discharge Summary,90,5,95
+SHARMA,PRIYA,amishunegi02@gmail.com,amishunegi02@gmail.com,David Miller,01-08-2025,OASIS-E1 Start of Care,80,0,80
+SHARMA,PRIYA,amishunegi02@gmail.com,amishunegi02@gmail.com,Emma Davis,01-12-2025,Routine Visit,60,10,70
+SHARMA,PRIYA,amishunegi02@gmail.com,amishunegi02@gmail.com,James Wilson,01/19/2025,Follow-up Visit,60,0,60
+SHARMA,PRIYA,amishunegi02@gmail.com,amishunegi02@gmail.com,Sophia Garcia,01/28/2025,Discharge Summary,90,5,95
+VERMA,ARJUN,negiamishu19@gmail.com,negiamishu19@gmail.com,Olivia Martinez,01-03-2025,OASIS-E1 Start of Care,80,0,80
+VERMA,ARJUN,negiamishu19@gmail.com,negiamishu19@gmail.com,Noah Taylor,01-09-2025,Routine Visit,60,5,65
+VERMA,ARJUN,negiamishu19@gmail.com,negiamishu19@gmail.com,Isabella Thomas,01/20/2025,Follow-up Visit,60,10,70
+VERMA,ARJUN,negiamishu19@gmail.com,negiamishu19@gmail.com,Ethan Lee,01/29/2025,Discharge Summary,90,0,90
