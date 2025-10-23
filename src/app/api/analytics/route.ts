@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '../../../lib/db/connection';
 import Visit from '../../../lib/db/models/Visit';
-import PaymentSummary from '../../../lib/db/models/PaymentSummary';
-import Provider from '../../../lib/db/models/Provider';
 
 export async function GET() {
   try {
@@ -11,12 +9,8 @@ export async function GET() {
     // Ensure all models are registered
     console.log('Analytics API: Database connected');
     
-    // Explicitly check if Provider model is registered
-    const mongoose = require('mongoose');
-    if (!mongoose.models.Provider) {
-      console.log('Provider model not found, importing...');
-      require('../../../lib/db/models/Provider');
-    }
+    // Ensure Provider model is registered
+    await import('../../../lib/db/models/Provider');
 
     // Get all visits with provider data
     const visits = await Visit.find({})
@@ -40,7 +34,7 @@ export async function GET() {
     const averagePayment = totalPayments / totalVisits;
 
     // Group by provider
-    const providerGroups = new Map<string, any[]>();
+    const providerGroups = new Map<string, typeof visits>();
     visits.forEach(visit => {
       const providerId = visit.providerId._id.toString();
       if (!providerGroups.has(providerId)) {
@@ -50,7 +44,7 @@ export async function GET() {
     });
 
     // Calculate provider metrics
-    const providerData = Array.from(providerGroups.entries()).map(([providerId, providerVisits]) => {
+    const providerData = Array.from(providerGroups.entries()).map(([, providerVisits]) => {
       const provider = providerVisits[0].providerId;
       const totalAmount = providerVisits.reduce((sum, visit) => sum + visit.total, 0);
       const totalVisits = providerVisits.length;
@@ -70,7 +64,7 @@ export async function GET() {
       .slice(0, 10);
 
     // Group by month for historical data
-    const monthlyGroups = new Map<string, any[]>();
+    const monthlyGroups = new Map<string, typeof visits>();
     visits.forEach(visit => {
       const month = new Date(visit.visitDate).toISOString().substring(0, 7); // YYYY-MM
       if (!monthlyGroups.has(month)) {

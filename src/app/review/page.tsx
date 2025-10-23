@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import ProviderCard from '../../components/ProviderCard';
@@ -59,13 +59,7 @@ export default function ReviewPage() {
     if (!session) router.push('/login');
   }, [session, status, router]);
 
-  useEffect(() => {
-    if (session) {
-      fetchPaymentSummaries();
-    }
-  }, [session, startDate, endDate]);
-
-  const fetchPaymentSummaries = async () => {
+  const fetchPaymentSummaries = useCallback(async () => {
     setLoading(true);
     setMessage('');
     try {
@@ -88,7 +82,13 @@ export default function ReviewPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [startDate, endDate]);
+
+  useEffect(() => {
+    if (session) {
+      fetchPaymentSummaries();
+    }
+  }, [session, startDate, endDate, fetchPaymentSummaries]);
 
   const handleSelectProvider = (id: string, selected: boolean) => {
     const newSelected = new Set(selectedProviders);
@@ -160,7 +160,7 @@ export default function ReviewPage() {
         const error = await response.json();
         setMessage(`Error: ${error.message}`);
       }
-    } catch (error) {
+    } catch {
       setMessage('Error sending emails');
     } finally {
       setSending(false);

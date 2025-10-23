@@ -60,7 +60,7 @@ export default function SignupPage() {
       } else {
         setError(data.error || 'Failed to create account');
       }
-    } catch (err) {
+    } catch {
       setError('Network error. Please try again.');
     } finally {
       setLoading(false);

@@ -24,7 +24,7 @@ export default function UploadPage() {
     if (response.ok) {
       let msg = `Uploaded ${data.processed} rows. Success: ${data.successes}, Errors: ${data.errors.length}`;
       if (data.errors.length > 0) {
-        msg += `. Errors: ` + data.errors.map((e: any) => `Row ${e.row} (${e.message})`).join('; ');
+        msg += `. Errors: ` + data.errors.map((e: { row: number; message: string }) => `Row ${e.row} (${e.message})`).join('; ');
       }
       return { success: true, message: msg };
     } else {
@@ -107,7 +107,7 @@ export default function UploadPage() {
                 </button>
               </div>
               <p className="text-lg text-gray-600 ">
-                Upload a CSV file with healthcare visit records. We'll parse and store your data securely.
+                Upload a CSV file with healthcare visit records. We&apos;ll parse and store your data securely.
                 The system supports drag-and-drop uploads and provides detailed feedback on processing results.
               </p>
             </div>

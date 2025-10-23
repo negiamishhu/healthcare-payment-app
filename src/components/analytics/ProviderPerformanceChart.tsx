@@ -13,7 +13,7 @@ interface ProviderPerformanceChartProps {
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#06B6D4', '#84CC16', '#F97316'];
 
 export default function ProviderPerformanceChart({ data }: ProviderPerformanceChartProps) {
-  const chartData = data.map((provider, index) => ({
+  const chartData = data.map((provider) => ({
     name: provider.providerEmail.split('@')[0], // Use email prefix as name
     value: provider.totalAmount,
     fullName: provider.providerEmail,
@@ -31,7 +31,7 @@ export default function ProviderPerformanceChart({ data }: ProviderPerformanceCh
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+              label={({ name, percent }: any) => `${name} ${(percent * 100).toFixed(0)}%`} // eslint-disable-line @typescript-eslint/no-explicit-any
               outerRadius={80}
               fill="#8884d8"
               dataKey="value"
@@ -41,14 +41,11 @@ export default function ProviderPerformanceChart({ data }: ProviderPerformanceCh
               ))}
             </Pie>
             <Tooltip 
-              formatter={(value, name, props) => [
+              formatter={(value) => [
                 `$${Number(value).toFixed(2)}`,
                 'Total Amount'
               ]}
-              labelFormatter={(label, payload) => {
-                if (payload && payload[0]) {
-                  return payload[0].payload.fullName;
-                }
+              labelFormatter={(label) => {
                 return label;
               }}
             />

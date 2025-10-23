@@ -1,4 +1,4 @@
-import mongoose, { Schema, models, model, Types } from 'mongoose';
+import { Schema, models, model, Types } from 'mongoose';
 
 const VisitDetailSchema = new Schema({
   patientName: { type: String, required: true },

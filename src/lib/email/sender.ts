@@ -49,11 +49,11 @@ export async function sendEmail(
       success: true,
       messageId: result.messageId
     };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Email sending error:', error);
     return {
       success: false,
-      error: error.message
+      error: error instanceof Error ? error.message : 'Unknown error'
     };
   }
 }

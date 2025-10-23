@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface EmailPreviewProps {
   isOpen: boolean;
@@ -34,13 +34,7 @@ export default function EmailPreview({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (isOpen && providerId) {
-      fetchEmailPreview();
-    }
-  }, [isOpen, providerId, periodStart, periodEnd]);
-
-  const fetchEmailPreview = async () => {
+  const fetchEmailPreview = useCallback(async () => {
     setLoading(true);
     setError('');
     
@@ -61,12 +55,18 @@ export default function EmailPreview({
       
       const data = await response.json();
       setEmailData(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
       setLoading(false);
     }
-  };
+  }, [providerId, periodStart, periodEnd]);
+
+  useEffect(() => {
+    if (isOpen && providerId) {
+      fetchEmailPreview();
+    }
+  }, [isOpen, providerId, periodStart, periodEnd, fetchEmailPreview]);
 
   if (!isOpen) return null;
 

@@ -1,4 +1,4 @@
-import mongoose, { Schema, models, model, Types } from 'mongoose';
+import { Schema, models, model, Types } from 'mongoose';
 
 const VisitSchema = new Schema({
   providerId: { type: Types.ObjectId, ref: 'Provider', required: true },

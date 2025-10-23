@@ -25,6 +25,7 @@
     "@types/bcrypt": "^6.0.0",
     "@types/mongoose": "^5.11.96",
     "@types/node": "^20.19.23",
+    "@types/papaparse": "^5.3.16",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",

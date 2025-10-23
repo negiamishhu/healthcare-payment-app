@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
     const { validRows, errors } = await parseVisitsCsv(text);
     console.log(`Parsed CSV: ${validRows.length} valid rows, ${errors.length} errors`);
 
-    const rowResults: any[] = [];
-    const providersCreated: any[] = [];
+    const rowResults: Array<{ success: boolean; message: string }> = [];
+    const providersCreated: Array<{ email: string; id: string }> = [];
 
     // For each validRow, upsert provider and create visit
     for (const row of validRows) {
@@ -67,20 +67,23 @@ export async function POST(req: NextRequest) {
         });
         
         console.log(`Created visit: ${visit._id} for patient: ${row['Patient Name']}`);
-        rowResults.push({ row, status: 'ok' });
-      } catch (e: any) {
+        rowResults.push({ success: true, message: 'Visit created successfully' });
+      } catch (e: unknown) {
         console.error(`Error processing row:`, e);
-        rowResults.push({ row, status: 'error', message: e.message });
+        rowResults.push({ 
+          success: false, 
+          message: e instanceof Error ? e.message : 'Unknown error' 
+        });
       }
     }
 
-    console.log(`Upload completed: ${rowResults.filter(r => r.status === 'ok').length} successes, ${rowResults.filter(r => r.status !== 'ok').length} failures`);
+    console.log(`Upload completed: ${rowResults.filter(r => r.success).length} successes, ${rowResults.filter(r => !r.success).length} failures`);
 
     return NextResponse.json({
       processed: rowResults.length,
       errors,
-      successes: rowResults.filter(r => r.status === 'ok').length,
-      failed: rowResults.filter(r => r.status !== 'ok').length,
+      successes: rowResults.filter(r => r.success).length,
+      failed: rowResults.filter(r => !r.success).length,
       providersCreated: providersCreated.length,
       rowResults,
     });

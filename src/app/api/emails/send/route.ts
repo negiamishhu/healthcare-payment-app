@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
           periodEnd: new Date(periodEnd).toLocaleDateString(),
           totalVisits: summary.totalVisits,
           totalAmount: summary.totalAmount,
-          visitDetails: summary.visitDetails.map(visit => ({
+          visitDetails: summary.visitDetails.map((visit: { patientName: string; visitDate: string; task: string; amount: number }) => ({
             patientName: visit.patientName,
             visitDate: new Date(visit.visitDate).toLocaleDateString(),
             task: visit.task,
@@ -101,11 +101,11 @@ export async function POST(request: NextRequest) {
           });
           errorCount++;
         }
-      } catch (error: any) {
+      } catch (error: unknown) {
         results.push({
           providerId,
           success: false,
-          error: error.message
+          error: error instanceof Error ? error.message : 'Unknown error'
         });
         errorCount++;
       }

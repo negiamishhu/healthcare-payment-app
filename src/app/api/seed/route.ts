@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import dbConnect from '../../../lib/db/connection';
 import User from '../../../lib/db/models/User';
 import bcrypt from 'bcrypt';

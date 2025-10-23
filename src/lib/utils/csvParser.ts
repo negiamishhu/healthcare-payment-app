@@ -50,7 +50,7 @@ export async function parseVisitsCsv(csvText: string): Promise<CsvParseResult> {
         });
         resolve({ validRows, errors });
       },
-      error: err => {
+      error: (err: Error) => {
         errors.push({ row: 0, message: err.message });
         resolve({ validRows, errors });
       }

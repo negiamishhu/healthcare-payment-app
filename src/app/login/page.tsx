@@ -1,10 +1,10 @@
 'use client';
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
@@ -13,9 +13,10 @@ export default function LoginPage() {
   const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(() => {
-    const message = searchParams.get('message');
+    const message = searchParams?.get('message');
     if (message) {
-      setSuccessMessage(message);
+      // Use setTimeout to avoid synchronous setState in effect
+      setTimeout(() => setSuccessMessage(message), 0);
     }
   }, [searchParams]);
 
@@ -85,5 +86,13 @@ export default function LoginPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

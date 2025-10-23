@@ -30,9 +30,9 @@ export default function UploadZone({ onUpload }: UploadZoneProps) {
         setStatus("error");
         setFeedback((result && result.message) || "Failed to upload CSV file.");
       }
-    } catch (e: any) {
+    } catch (e: unknown) {
       setStatus("error");
-      setFeedback(e.message || "An error occurred during upload.");
+      setFeedback(e instanceof Error ? e.message : "An error occurred during upload.");
     }
   };
 

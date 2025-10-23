@@ -18,6 +18,7 @@ interface AnalyticsData {
     providerEmail: string;
     totalAmount: number;
     totalVisits: number;
+    averageAmount: number;
   }>;
   monthlyData: Array<{
     month: string;

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '../../../lib/db/connection';
-import PaymentSummary from '../../../lib/db/models/PaymentSummary';
-import { generatePaymentSummaries, getAvailableBiWeeklyPeriods } from '../../../lib/utils/paymentCalc';
+import { generatePaymentSummaries } from '../../../lib/utils/paymentCalc';
 
 export async function GET(request: NextRequest) {
   try {
@@ -37,7 +36,7 @@ export async function GET(request: NextRequest) {
       periodStart: periodStart.toISOString(),
       periodEnd: periodEnd.toISOString(),
       summaries: summaries.map(summary => ({
-        id: summary._id,
+        id: summary.id,
         providerId: summary.providerId,
         providerEmail: summary.providerEmail,
         totalVisits: summary.totalVisits,
@@ -53,23 +52,6 @@ export async function GET(request: NextRequest) {
       error: 'Failed to fetch payment summaries',
       details: error instanceof Error ? error.message : 'Unknown error'
     }, { status: 500 });
-  }
-}
-
-// Endpoint: /api/payments/periods
-export async function GET_PERIODS() {
-  try {
-    await dbConnect();
-    const periods = await getAvailableBiWeeklyPeriods();
-    return NextResponse.json(
-      periods.map(p => ({
-        start: p.start,
-        end: p.end,
-        label: p.label
-      }))
-    );
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to get bi-weekly periods' }, { status: 500 });
   }
 }
 
@@ -93,7 +75,7 @@ export async function POST(request: NextRequest) {
       message: 'Payment summaries generated successfully',
       count: summaries.length,
       summaries: summaries.map(summary => ({
-        id: summary._id,
+        id: summary.id,
         providerId: summary.providerId,
         providerEmail: summary.providerEmail,
         totalVisits: summary.totalVisits,

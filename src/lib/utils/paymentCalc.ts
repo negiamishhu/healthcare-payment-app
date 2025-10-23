@@ -90,7 +90,7 @@ export async function calculatePaymentSummaries(
     }
 
     // Group visits by provider
-    const providerGroups = new Map<string, any[]>();
+    const providerGroups = new Map<string, typeof visits>();
     
     visits.forEach(visit => {
       const providerId = visit.providerId._id.toString();
@@ -142,7 +142,21 @@ export async function calculatePaymentSummaries(
 export async function generatePaymentSummaries(
   periodStart: Date, 
   periodEnd: Date
-): Promise<any[]> {
+): Promise<Array<{
+  id: string;
+  providerId: string;
+  providerEmail: string;
+  totalVisits: number;
+  totalAmount: number;
+  emailSent: boolean;
+  emailSentAt?: Date;
+  visitDetails: Array<{
+    patientName: string;
+    visitDate: Date;
+    task: string;
+    amount: number;
+  }>;
+}>> {
   // Check if summaries already exist for this exact period
   const existingSummaries = await PaymentSummary.find({
     periodStart,
@@ -175,7 +189,7 @@ export async function generatePaymentSummaries(
 
   if (overlappingSummaries.length > 0) {
     // Group by provider and aggregate the overlapping summaries
-    const providerGroups = new Map<string, any[]>();
+    const providerGroups = new Map<string, typeof overlappingSummaries>();
     
     overlappingSummaries.forEach(summary => {
       const providerId = summary.providerId.toString();
@@ -187,8 +201,6 @@ export async function generatePaymentSummaries(
 
     // Create aggregated summaries
     const aggregatedSummaries = Array.from(providerGroups.entries()).map(([providerId, summaries]) => {
-      const totalVisits = summaries.reduce((sum, s) => sum + s.totalVisits, 0);
-      const totalAmount = summaries.reduce((sum, s) => sum + s.totalAmount, 0);
       const allVisitDetails = summaries.flatMap(s => s.visitDetails);
       
       // Filter visit details to only include visits within our period
@@ -212,7 +224,16 @@ export async function generatePaymentSummaries(
       };
     });
 
-    return aggregatedSummaries;
+    return aggregatedSummaries.map(summary => ({
+      id: summary._id.toString(),
+      providerId: summary.providerId,
+      providerEmail: summary.providerEmail,
+      totalVisits: summary.totalVisits,
+      totalAmount: summary.totalAmount,
+      emailSent: summary.emailSent,
+      emailSentAt: summary.emailSentAt,
+      visitDetails: summary.visitDetails
+    }));
   }
 
   // If no overlapping summaries, calculate new ones
@@ -234,7 +255,16 @@ export async function generatePaymentSummaries(
     )
   );
 
-  return summaries;
+  return summaries.map(summary => ({
+    id: summary._id.toString(),
+    providerId: summary.providerId,
+    providerEmail: summary.providerEmail,
+    totalVisits: summary.totalVisits,
+    totalAmount: summary.totalAmount,
+    emailSent: summary.emailSent,
+    emailSentAt: summary.emailSentAt,
+    visitDetails: summary.visitDetails
+  }));
 }
 
 export async function getAvailableBiWeeklyPeriods(): Promise<BiWeeklyPeriod[]> {

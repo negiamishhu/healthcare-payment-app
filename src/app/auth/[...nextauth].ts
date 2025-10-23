@@ -1,10 +1,11 @@
-import NextAuth, { SessionStrategy } from 'next-auth';
+import NextAuth from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import dbConnect from '../../lib/db/connection';
 import User from '../../lib/db/models/User';
 import bcrypt from 'bcrypt';
+import { NextAuthOptions } from 'next-auth';
 
-export const authOptions = {
+export const authOptions: NextAuthOptions = {
   session: { strategy: 'jwt' as const },
   providers: [
     CredentialsProvider({
@@ -24,12 +25,19 @@ export const authOptions = {
     })
   ],
   callbacks: {
-    async jwt({ token, user }: { token: any, user: any }) {
-      if (user) { token.id = user.id; token.email = user.email; token.name = user.name; }
+    async jwt({ token, user }) {
+      if (user) { 
+        token.id = user.id; 
+        token.email = user.email; 
+        token.name = user.name; 
+      }
       return token;
     },
-    async session({ session, token }: { session: any, token: any }) {
-      if (token && session.user) { session.user.id = token.id; session.user.name = token.name; }
+    async session({ session, token }) {
+      if (token && session.user) { 
+        (session.user as { id?: string; name?: string }).id = token.id as string; 
+        (session.user as { id?: string; name?: string }).name = token.name as string; 
+      }
       return session;
     }
   },
